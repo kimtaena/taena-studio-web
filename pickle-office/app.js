@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v4';
+  window.__v = 'v5';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -151,6 +151,7 @@
   };
 
   var DEFAULT_MQTT = 'wss://broker.emqx.io:8084/mqtt';
+  var FALLBACK_MQTT = 'wss://broker.hivemq.com:8884/mqtt';
   var MQTT_CDNS = [
     'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
     'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'
@@ -272,6 +273,8 @@
     if (net.mqttOn && net.fbOn) netLabel('실시간 · MQTT+DB', 'on');
     else if (net.mqttOn) netLabel('실시간 공유 중', 'on');
     else if (net.fbOn) netLabel('Firebase 공유 중', 'on');
+    else if (!net.mqtt) netLabel('연결 중…', '');
+    else if (net.mqtt.reconnecting) netLabel('재연결 중…', '');
     else netLabel(net.mqttTried ? '이 브라우저에서만' : '연결 중…', net.mqttTried ? 'off' : '');
     setSvcList();
   }
@@ -360,14 +363,15 @@
     }).then(function (ok) { return ok ? true : loadMqttLib(i + 1); });
   }
 
-  function connectMqtt() {
-    if (!cfg.mqttUrl) { net.mqttTried = true; refreshNet(); return; }
+  function connectMqtt(urlOverride, isFallback) {
+    var url = urlOverride || cfg.mqttUrl || DEFAULT_MQTT;
+    if (!url) { net.mqttTried = true; refreshNet(); return; }
     net.mqttTried = true;
     loadMqttLib().then(function (ok) {
       if (!ok) { net.mqttOn = false; refreshNet(); return; }
       try {
         if (net.mqtt) { try { net.mqtt.end(true); } catch (e0) { /* noop */ } }
-        var client = window.mqtt.connect(cfg.mqttUrl, {
+        var client = window.mqtt.connect(url, {
           clientId: 'po_' + uid(12),
           clean: true,
           keepalive: 30,
@@ -378,6 +382,7 @@
         net.mqtt = client;
         client.on('connect', function () {
           net.mqttOn = true;
+          net.brokerUrl = url;
           refreshNet();
           try { client.subscribe(TOPIC, { qos: 0 }); } catch (e1) { /* noop */ }
           broadcast({ t: 'q', from: me ? me.id : '' });
@@ -390,6 +395,17 @@
         });
         client.on('error', function () { net.mqttOn = false; refreshNet(); });
         client.on('close', function () { net.mqttOn = false; refreshNet(); });
+        // 기본 중계소가 18초 안에 붙지 않으면 보조 중계소로 한 번 넘어가기
+        if (cfg.mqttUrl === DEFAULT_MQTT && !isFallback) {
+          setTimeout(function () {
+            if (net.mqttOn || net.fbOn) return;
+            try {
+              client.end(true);
+            } catch (e5) { /* noop */ }
+            net.mqtt = null;
+            connectMqtt(FALLBACK_MQTT, true);
+          }, 18000);
+        }
       } catch (e3) {
         net.mqttOn = false;
         refreshNet();
