@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v6';
+  window.__v = 'v7';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -609,7 +609,7 @@
   /* ───────────── 9. 오피스 배경 · 가구 ───────────── */
   var C = {
     wall: '#c6d3e6', wallShade: '#b3c1d8', wains: '#a3b2ca',
-    floorA: '#ecdcbb', floorB: '#e4d0ac', floorLine: '#d3ba90',
+    floorA: '#e7d2ae', floorB: '#dfc8a1', floorLine: '#cdb287',
     wood: '#c98f52', woodDark: '#96683a', woodLight: '#e2b47c',
     metal: '#9aa3b0', metalDark: '#6d7683',
     screen: '#8fd6ff', ink: '#2b2438'
@@ -699,9 +699,9 @@
     PX(ctx, x + 31, y + 2, 20, 1, '#cbc2ad');
     PX(ctx, x + 54, y + 1, 5, 5, '#e4573d');
     PX(ctx, x + 55, y, 3, 1, '#f7f7f7');
-    PX(ctx, x + 30, y + 14, 14, 9, '#fffdf6');
-    PX(ctx, x + 31, y + 16, 12, 1, '#d9d2c0');
-    PX(ctx, x + 31, y + 18, 12, 1, '#d9d2c0');
+    PX(ctx, x + 30, y + 15, 11, 7, '#fffdf6');
+    PX(ctx, x + 31, y + 17, 9, 1, '#d9d2c0');
+    PX(ctx, x + 31, y + 19, 7, 1, '#d9d2c0');
     // 이름표
     PX(ctx, x + 48, y + 13, 12, 8, '#fdf8ec');
     PX(ctx, x + 49, y + 15, 10, 1, '#c2b8a3');
