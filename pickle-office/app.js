@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v2';
+  window.__v = 'v3';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -788,12 +788,39 @@
     { x: 196, y: 160 }, { x: 138, y: 172 }, { x: 236, y: 140 }, { x: 176, y: 172 }
   ];
 
+  function seatsMap() {
+    var live = liveMembers();
+    var liveNames = {};
+    live.forEach(function (m) { liveNames[m.name] = true; });
+    var used = {}, map = {};
+    PRESETS.forEach(function (p) { if (!liveNames[p.name]) used[p.seat] = 'ghost'; });
+    live.forEach(function (m) {
+      for (var i = 0; i < PRESETS.length; i++) {
+        if (PRESETS[i].name === m.name) { map[m.id] = PRESETS[i].seat; used[PRESETS[i].seat] = 'live'; }
+      }
+    });
+    live.forEach(function (m) {
+      if (map[m.id] != null) return;
+      var pref = hashStr(m.id) % SEATS.length, pick = -1;
+      for (var k = 0; k < SEATS.length; k++) {
+        var idx = (pref + k) % SEATS.length;
+        if (!used[idx]) { pick = idx; break; }
+      }
+      if (pick < 0) pick = hashStr(m.id) % SEATS.length;
+      used[pick] = 'live';
+      map[m.id] = pick;
+    });
+    return map;
+  }
+
   function seatOf(m) {
+    if (!m) return SEATS[0];
+    var map = seatsMap();
+    if (map[m.id] != null) return SEATS[map[m.id]];
     if (m.name) {
       for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].name === m.name) return SEATS[PRESETS[i].seat];
     }
-    var idx = hashStr(m.id || m.name || 'x') % SEATS.length;
-    return SEATS[idx];
+    return SEATS[hashStr(m.id || m.name || 'x') % SEATS.length];
   }
 
   /* ───────────── 11. 내 캐릭터 시뮬레이션 ───────────── */
