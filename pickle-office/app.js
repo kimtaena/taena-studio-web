@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v7';
+  window.__v = 'v8';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
