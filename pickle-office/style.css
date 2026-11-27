@@ -891,7 +891,8 @@ code {
   .msg-body { max-width: 86%; }
   .bubble { max-width: 108px; font-size: 9px; }
   .zone-label { font-size: 9px; padding: 1px 4px; }
-  .zone-label.tag { font-size: 8px; }
+  .zone-label.tag { display: none; }
+  .name-tag { font-size: 7px; }
   .glyph-grid { grid-template-columns: repeat(7, 1fr); }
   .emoji-grid { grid-template-columns: repeat(8, 1fr); }
   .modal-card { box-shadow: 5px 5px 0 0 rgba(0,0,0,.4); }
