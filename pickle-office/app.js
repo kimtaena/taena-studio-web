@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v3';
+  window.__v = 'v4';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -726,9 +726,10 @@
   }
 
   function drawCoffee(x, y) {
-    PX(ctx, x, y, 36, 9, '#e6dcc8');
-    PX(ctx, x, y + 9, 36, 18, '#d5c9b4');
-    PX(ctx, x, y + 9, 36, 2, '#b9ab92');
+    PX(ctx, x, y, 36, 9, '#d8c8ac');
+    PX(ctx, x, y + 9, 36, 18, '#bda98a');
+    PX(ctx, x, y + 9, 36, 2, '#9d8a6d');
+    PX(ctx, x + 1, y + 12, 34, 1, 'rgba(255,255,255,.35)');
     PX(ctx, x + 3, y - 16, 15, 18, '#4a4f60');
     PX(ctx, x + 5, y - 14, 11, 5, '#7b8598');
     PX(ctx, x + 7, y - 7, 7, 3, '#e4573d');
@@ -1417,7 +1418,7 @@
     var dr = $('doneRatio');
     if (dr) dr.textContent = pct + '%';
     var tc = $('taskCount');
-    if (tc) tc.textContent = all.length - done + ' / ' + all.length;
+    if (tc) tc.textContent = (all.length - done) + '개 남음';
     var badge = $('workBadge');
     if (badge) {
       var left = all.length - done;
@@ -1901,6 +1902,8 @@
     connectMqtt();
     startFirebase();
     setInterval(refreshNet, 5000);
+    // 10초마다 생존 신고 (자리에서 멈춰 있어도 다른 기기에 보이도록)
+    setInterval(function () { if (me) publishPresence(true); }, 10000);
 
     if (!me) {
       openJoin();

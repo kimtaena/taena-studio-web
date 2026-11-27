@@ -472,8 +472,11 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 10px;
-  align-items: start;
+  align-items: stretch;
 }
+.notes-card { display: flex; flex-direction: column; }
+.note-list { flex: 1 1 auto; }
+
 .chat-card { display: flex; flex-direction: column; }
 .chat-list {
   height: min(52vh, 420px);
@@ -502,7 +505,7 @@ code {
   width: 30px; height: 30px; flex: 0 0 30px;
   display: grid; place-items: center;
   border: 2px solid var(--line);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1;
 }
 .msg-body { max-width: 82%; min-width: 0; }
@@ -528,9 +531,9 @@ code {
 .msg-tools { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; align-items: center; }
 .msg.is-mine .msg-tools { justify-content: flex-end; }
 .react-btn {
-  font: inherit; font-size: 10px;
-  padding: 0 4px;
-  min-height: 19px;
+  font: inherit; font-size: 12px;
+  padding: 0 5px;
+  min-height: 21px;
   background: #fff;
   border: 2px solid var(--shadow);
   cursor: pointer;
