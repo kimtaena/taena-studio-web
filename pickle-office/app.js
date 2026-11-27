@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v9';
+  window.__v = 'v10';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -1447,7 +1447,7 @@
         var items = all.filter(function (t) { return t.cat === c; });
         var d2 = items.filter(function (t) { return t.done; }).length;
         var p = items.length ? Math.round(d2 / items.length * 100) : 0;
-        return '<li><span style="width:56px">' + CAT_ICON[c] + ' ' + esc(c) + '</span>' +
+        return '<li><span style="width:68px;white-space:nowrap">' + CAT_ICON[c] + ' ' + esc(c) + '</span>' +
           '<span class="bar"><i style="width:' + p + '%"></i></span>' +
           '<span>' + d2 + '/' + items.length + '</span></li>';
       }).join('');
