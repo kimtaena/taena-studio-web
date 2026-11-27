@@ -524,30 +524,30 @@
     var by = y + bob;
     var body = m.color || '#e4573d';
     var dk = shade(body, -0.34);
-    PX(c, x - 8, y - 1, 16, 2, 'rgba(30,20,30,.16)');
+    PX(c, x - 12, y - 2, 24, 3, 'rgba(30,20,30,.16)');
     // 가로획
-    brick(c, x - 9, by - 21, 19, 9, body);
+    brick(c, x - 13, by - 30, 28, 13, body);
     // 세로획
-    brick(c, x + 2, by - 13, 8, 13, body);
+    brick(c, x + 3, by - 18, 12, 18, body);
     // 눈
-    PX(c, x - 6, by - 19, 3, 3, '#fffdf6');
-    PX(c, x, by - 19, 3, 3, '#fffdf6');
-    PX(c, x - 5, by - 18, 2, 2, '#2b2438');
-    PX(c, x + 1, by - 18, 2, 2, '#2b2438');
+    PX(c, x - 9, by - 27, 5, 4, '#fffdf6');
+    PX(c, x - 1, by - 27, 5, 4, '#fffdf6');
+    PX(c, x - 8, by - 26, 3, 3, '#2b2438');
+    PX(c, x, by - 26, 3, 3, '#2b2438');
     // 입
-    PX(c, x - 3, by - 15, 4, 1, dk);
-    PX(c, x - 2, by - 14, 2, 1, '#c9536a');
+    PX(c, x - 4, by - 21, 6, 2, dk);
+    PX(c, x - 3, by - 20, 4, 1, '#c9536a');
     // 볼
-    PX(c, x - 8, by - 16, 2, 1, '#f191a8');
-    PX(c, x + 5, by - 16, 2, 1, '#f191a8');
+    PX(c, x - 11, by - 22, 3, 2, '#f191a8');
+    PX(c, x + 7, by - 22, 3, 2, '#f191a8');
     // 발
     if (walking) {
-      var step = Math.sin(t / 110 + (m.phase || 0)) > 0 ? 1 : 0;
-      PX(c, x + 2 + step, y - 2, 4, 2, dk);
-      PX(c, x + 6 - step, y - 1, 4, 2, dk);
+      var step = Math.sin(t / 110 + (m.phase || 0)) > 0 ? 2 : 0;
+      PX(c, x + 3 + step, y - 3, 5, 3, dk);
+      PX(c, x + 8 - step, y - 2, 5, 3, dk);
     } else {
-      PX(c, x + 2, y - 2, 4, 2, dk);
-      PX(c, x + 7, y - 2, 3, 2, dk);
+      PX(c, x + 3, y - 2, 5, 3, dk);
+      PX(c, x + 9, y - 2, 5, 3, dk);
     }
   }
 
@@ -557,33 +557,33 @@
     var walk = !!m.moving;
     var bob = walk ? 0 : Math.round(Math.sin(t / 380 + (m.phase || 0)) * 1);
     var by = y + bob;
-    PX(c, x - 7, y - 1, 14, 2, 'rgba(30,20,30,.16)');
+    PX(c, x - 9, y - 2, 18, 3, 'rgba(30,20,30,.16)');
     // 몸통
-    brick(c, x - 7, by - 16, 15, 15, body);
+    brick(c, x - 9, by - 23, 19, 20, body);
     // 발
     if (walk) {
-      var step = Math.sin(t / 110 + (m.phase || 0)) > 0 ? 1 : 0;
-      PX(c, x - 5 + step, y - 2, 4, 2, dk);
-      PX(c, x + 2 - step, y - 2, 4, 2, dk);
+      var step = Math.sin(t / 110 + (m.phase || 0)) > 0 ? 2 : 0;
+      PX(c, x - 6 + step, y - 3, 5, 3, dk);
+      PX(c, x + 2 - step, y - 3, 5, 3, dk);
     } else {
-      PX(c, x - 5, y - 2, 4, 2, dk);
-      PX(c, x + 2, y - 2, 4, 2, dk);
+      PX(c, x - 6, y - 2, 5, 3, dk);
+      PX(c, x + 2, y - 2, 5, 3, dk);
     }
     // 눈
-    PX(c, x - 4, by - 13, 3, 3, '#fffdf6');
-    PX(c, x + 2, by - 13, 3, 3, '#fffdf6');
-    PX(c, x - 3, by - 12, 2, 2, '#2b2438');
-    PX(c, x + 3, by - 12, 2, 2, '#2b2438');
+    PX(c, x - 6, by - 19, 4, 4, '#fffdf6');
+    PX(c, x + 2, by - 19, 4, 4, '#fffdf6');
+    PX(c, x - 5, by - 18, 2, 2, '#2b2438');
+    PX(c, x + 3, by - 18, 2, 2, '#2b2438');
     // 배에 자음
-    drawGlyph(c, m.glyph || 'ㅇ', x - 2, by - 8, shade(body, -0.62));
+    drawGlyph(c, m.glyph || 'ㅇ', x - 2, by - 12, shade(body, -0.62));
     // 볼
-    PX(c, x - 6, by - 10, 2, 1, 'rgba(255,255,255,.5)');
-    PX(c, x + 5, by - 10, 2, 1, 'rgba(255,255,255,.5)');
+    PX(c, x - 8, by - 14, 2, 1, 'rgba(255,255,255,.5)');
+    PX(c, x + 7, by - 14, 2, 1, 'rgba(255,255,255,.5)');
   }
 
   function drawChar(c, x, y, m, t, ghost) {
     c.save();
-    if (ghost) { c.globalAlpha = 0.42; }
+    if (ghost) { c.globalAlpha = 0.55; }
     if (m.isKoko) drawKoko(c, x, y, m, t);
     else drawBlob(c, x, y, m, t);
     c.restore();
@@ -888,7 +888,7 @@
     var list = renderList();
     for (var i = list.length - 1; i >= 0; i--) {
       var m = list[i];
-      if (x > m.rx - 11 && x < m.rx + 11 && y > m.ry - 24 && y < m.ry + 3) return m;
+      if (x > m.rx - 15 && x < m.rx + 15 && y > m.ry - 34 && y < m.ry + 4) return m;
     }
     return null;
   }
@@ -1006,7 +1006,7 @@
         o.bubble.hidden = false;
         o.bubble.textContent = b.text;
         o.bubble.style.left = xp + '%';
-        o.bubble.style.top = (yp - 24 / H * 100) + '%';
+        o.bubble.style.top = (yp - 34 / H * 100) + '%';
       } else {
         if (b) delete bubbleMap[m.id];
         o.bubble.hidden = true;
@@ -1057,10 +1057,10 @@
       PX(ctx, 336, 94, 6, 5, '#e4573d');
       PX(ctx, 336, 93, 4, 1, '#f7f7f7');
       // 의자
-      PX(ctx, 274, 82, 11, 8, '#7a8fbf');
-      PX(ctx, 274, 89, 11, 3, '#5f72a0');
-      PX(ctx, 318, 82, 11, 8, '#7a8fbf');
-      PX(ctx, 318, 89, 11, 3, '#5f72a0');
+      PX(ctx, 274, 84, 10, 8, '#6d7fa8');
+      PX(ctx, 274, 90, 10, 2, '#56668a');
+      PX(ctx, 318, 84, 10, 8, '#6d7fa8');
+      PX(ctx, 318, 90, 10, 2, '#56668a');
       // 화이트보드(회의실)
       PX(ctx, 340, 56, 34, 22, '#9aa3b0');
       PX(ctx, 342, 58, 30, 18, '#fdfaf0');
@@ -1143,7 +1143,7 @@
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, w, h);
     c.imageSmoothingEnabled = false;
-    var sc = w >= 96 ? 3 : 2;
+    var sc = 2;
     c.setTransform(sc, 0, 0, sc, 0, 0);
     c.fillStyle = '#f4e7cd';
     c.fillRect(0, 0, w / sc, h / sc);
