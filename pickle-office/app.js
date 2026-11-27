@@ -9,7 +9,7 @@
 
   /* ───────────── 0. 오류 표시 ───────────── */
   window.__errors = [];
-  window.__v = 'v8';
+  window.__v = 'v9';
   var errBox = document.getElementById('errorBar');
   function pushError(msg) {
     try {
@@ -1102,10 +1102,10 @@
       PX(ctx, 336, 94, 6, 5, '#e4573d');
       PX(ctx, 336, 93, 4, 1, '#f7f7f7');
       // 의자
-      PX(ctx, 274, 84, 10, 8, '#6d7fa8');
-      PX(ctx, 274, 90, 10, 2, '#56668a');
-      PX(ctx, 318, 84, 10, 8, '#6d7fa8');
-      PX(ctx, 318, 90, 10, 2, '#56668a');
+      PX(ctx, 274, 74, 11, 9, '#6d7fa8');
+      PX(ctx, 274, 83, 11, 2, '#56668a');
+      PX(ctx, 318, 74, 11, 9, '#6d7fa8');
+      PX(ctx, 318, 83, 11, 2, '#56668a');
       // 화이트보드(회의실)
       PX(ctx, 340, 56, 34, 22, '#9aa3b0');
       PX(ctx, 342, 58, 30, 18, '#fdfaf0');
